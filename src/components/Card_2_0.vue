@@ -1,10 +1,21 @@
 <template>
-    <Card title="Casino Account 1" style="max-width: 320px">
-        <p>*********$</p>
-        <p>*********￥</p>
-        <p></p>
-        <template #extra>
-            <Button> Show</Button>
-        </template>
+  <div style="max-width: 320px">
+    <Card title="Never" shadow="hover">
+      <p>卡片的内容</p>
+      <p>卡片的内容</p>
+      <p>卡片的内容</p>
     </Card>
+    <br />
+    <Card title="Hover" shadow="hover">
+      <p>卡片的内容</p>
+      <p>卡片的内容</p>
+      <p>卡片的内容</p>
+    </Card>
+    <br />
+    <Card title="hover">
+      <p>卡片的内容</p>
+      <p>卡片的内容</p>
+      <p>卡片的内容</p>
+    </Card>
+  </div>
 </template>

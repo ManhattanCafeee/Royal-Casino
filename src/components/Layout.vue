@@ -1,18 +1,21 @@
 <script setup lang="ts">
-import { ChartPie, City, EnvelopesBulk, Marker, S, User } from '@vexip-ui/icons'
-
-import type { MenuOptions } from 'vexip-ui'
-import { ref } from 'vue'
-
-import Wallets from '@/views/Wallets.vue'
+import Defut from '@/views/Defut.vue'
 import Statu from '@/views/Statu.vue'
 import Users from '@/views/Users.vue'
-import Defut from '@/views/Defut.vue'
+import Wallets from '@/views/Wallets.vue'
+import Contact_us from '@/views/Conect_us.vue'
+import { ChartPie, City, EnvelopesBulk, Marker, User } from '@vexip-ui/icons'
+import type { MenuOptions } from 'vexip-ui'
+import { Layout as VLayout } from 'vexip-ui'
+import { ref } from 'vue'
+import { useConfigStore } from '@/stores/counter'
 
 const user = {
   name: 'NULL',
   email: 'NULL',
 }
+
+const config = useConfigStore()
 
 const menus: MenuOptions[] = [
   {
@@ -27,7 +30,7 @@ const menus: MenuOptions[] = [
   },
   {
     label: '2',
-    name: 'Wallet',
+    name: 'Home',
     icon: City,
     disabled: false,
   },
@@ -60,20 +63,26 @@ function handleMenuSelect(label: string) {
 </script>
 
 <template>
-  <Layout
+  <VLayout
     logo="https://www.vexipui.com/vexip-ui.svg"
     sign-name="Royal CASINO"
+    v-model:color="config.color"
+    v-model:dark-mode="config.darkMode"
+    v-model:reduced="config.reduced"
+    v-model:expanded="config.expanded"
     :user="user"
     :menus="menus"
     @user-action="handleUserAction"
     @menu-select="handleMenuSelect"
+    fit-window
+    fixed-main
   >
     <template #main>
       <div v-if="!currentMenu">
         <Defut />
       </div>
       <div v-if="currentMenu === '2'">
-        <Wallets />
+        <Defut />
       </div>
       <div v-if="currentMenu === '3'">
         <Statu />
@@ -81,13 +90,9 @@ function handleMenuSelect(label: string) {
       <div v-if="currentMenu === '4'">
         <Users />
       </div>
+      <div v-if="currentMenu === '5'">
+        <Contact_us />
+      </div>
     </template>
-  </Layout>
+  </VLayout>
 </template>
-
-<style scoped>
-.vxp-layout {
-  height: 100vh;
-  width: 100vw;
-}
-</style>
